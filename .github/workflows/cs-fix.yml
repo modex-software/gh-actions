@@ -12,8 +12,8 @@ on:
         description: >-
           PHP versions to run the fixer on, as a JSON array. The root dependencies and the bin tool
           are installed for it (only `ext-*` requirements are ignored), so it must satisfy
-          `require.php` of the repository and of the tool (modex-software/code-style needs PHP 8.2+).
-        default: '["8.2"]'
+          `require.php` of the repository and of the tool (modex-software/code-style needs PHP 8.3+).
+        default: '["8.3"]'
         required: false
         type: string
       composer-root-version:
