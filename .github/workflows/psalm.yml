@@ -99,6 +99,31 @@ jobs:
           BIN_TOOL: ${{ inputs.bin-tool }}
         run: composer bin "$BIN_TOOL" install --no-interaction --no-progress
 
+      - name: Debug PHP CS Fixer autoload
+        run: |
+          php -r '
+          $root = getcwd();
+          $phar = $root . "/vendor/php-cs-fixer/shim/php-cs-fixer.phar";
+
+          var_dump([
+              "php" => PHP_VERSION,
+              "phar_extension" => extension_loaded("Phar"),
+              "phar_exists" => file_exists($phar),
+              "phar_readable" => is_readable($phar),
+              "psalm_autoload_exists" => file_exists("vendor-bin/psalm/psalm-autoload.php"),
+          ]);
+
+          require "vendor-bin/psalm/psalm-autoload.php";
+
+          var_dump([
+              "Config" => class_exists(\PhpCsFixer\Config::class),
+              "Finder" => class_exists(\PhpCsFixer\Finder::class),
+              "NativeFunctionInvocationFixer" => class_exists(
+                  \PhpCsFixer\Fixer\FunctionNotation\NativeFunctionInvocationFixer::class
+              ),
+          ]);
+          '
+
       - name: Static Analysis
         shell: bash
         env:
